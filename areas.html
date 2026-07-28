@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dubai Community Guide | Vineyard Real Estate</title>
+  <meta name="description" content="Where to live and where to invest in Dubai — Palm Jumeirah, Downtown, Marina, Emirates Hills, Dubai Hills and more, with average prices and rental yields.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%236d1f2c%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia,serif%27 font-size=%2738%27 fill=%27%23f6f1e8%27 text-anchor=%27middle%27%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <div id="nav-root" data-nav="solid" data-active="areas.html"></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Community Guide</span>
+      <h1 class="display-lg">Dubai is thirty cities. <em>Choose yours.</em></h1>
+      <p class="lede">Average pricing and gross yields below are indicative 2026 figures — we'll walk you through live transaction data for any community on a call.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap grid-2" id="areas-full"></div>
+  </section>
+
+  <section class="cta-band">
+    <img src="assets/img/marina-beach.jpg" alt="Dubai Marina beach" loading="lazy">
+    <div class="wrap">
+      <span class="eyebrow eyebrow--light">Not sure where to start?</span>
+      <h2 class="display-lg">Brief us once. We'll map the <em>whole city</em> to you.</h2>
+      <p style="margin-top:26px"><a class="btn btn--solid" href="contact.html">Get a community shortlist</a></p>
+    </div>
+  </section>
+
+  <div id="footer-root"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("areas-full").innerHTML = AREAS.map(a => `
+        <a class="atile rv" href="properties.html?community=${encodeURIComponent(a.name)}">
+          <img src="assets/img/${a.img}" alt="${a.name}" loading="lazy">
+          <div class="atile__body">
+            <div>
+              <div class="atile__name">${a.name}</div>
+              <div class="atile__meta">${a.line}</div>
+              <div class="atile__meta">${a.avg}</div>
+            </div>
+            <div class="atile__yield"><b>${a.yield}</b>avg. yield</div>
+          </div>
+        </a>`).join("");
+    });
+  </script>
+</body>
+</html>

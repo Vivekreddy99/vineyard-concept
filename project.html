@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project | Vineyard Real Estate Dubai</title>
+  <meta name="description" content="Off-plan project details — Vineyard Real Estate Dubai.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%236d1f2c%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia,serif%27 font-size=%2738%27 fill=%27%23f6f1e8%27 text-anchor=%27middle%27%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <div id="nav-root" data-nav="hero" data-active="off-plan.html"></div>
+
+  <section class="page-hero page-hero--image">
+    <div class="media"><img id="j-hero" src="assets/img/palm-aerial.jpg" alt="" fetchpriority="high"></div>
+    <div class="wrap">
+      <span class="eyebrow eyebrow--light" id="j-dev">Developer</span>
+      <h1 class="display-lg" id="j-name">—</h1>
+      <p class="lede" style="color:rgba(251,248,242,.85)" id="j-meta"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap detail-layout">
+      <div>
+        <span class="eyebrow" id="j-welcome">Welcome</span>
+        <h2 class="display-md" style="margin:16px 0 20px">The vision</h2>
+        <p class="lede" id="j-copy"></p>
+        <p class="lede" id="j-copy2" style="margin-top:18px"></p>
+
+        <hr class="hr-soft">
+
+        <h3 class="display-sm" style="margin-bottom:22px">Payment plan</h3>
+        <div class="payplan" id="j-plan"></div>
+
+        <hr class="hr-soft">
+
+        <h3 class="display-sm" style="margin-bottom:14px">Why now</h3>
+        <ul class="ticklist">
+          <li><b>Launch pricing.</b> Early allocations price below the community's projected handover value.</li>
+          <li><b>Staged capital.</b> Developer plans spread payments across construction with no interest.</li>
+          <li><b>Golden Visa eligible.</b> Qualifying purchases from AED 2M unlock 10-year residency.</li>
+        </ul>
+      </div>
+
+      <aside>
+        <div class="sidecard">
+          <h3>Register interest</h3>
+          <div class="role">Floor plans + launch price list</div>
+          <form class="form" id="j-form">
+            <div class="field"><label for="jf-name">Full name</label><input id="jf-name" required autocomplete="name"></div>
+            <div class="field"><label for="jf-phone">Phone / WhatsApp</label><input id="jf-phone" type="tel" required autocomplete="tel" placeholder="+971"></div>
+            <div class="field"><label for="jf-email">Email</label><input id="jf-email" type="email" required autocomplete="email"></div>
+            <button class="btn btn--solid btn--wide" type="submit">Send me the brochure</button>
+            <p class="form-note">No spam. One consultant, one conversation.</p>
+            <div class="form-success" id="jf-ok">Thank you — a consultant will reach out shortly with the launch pack. <em>(Demo: no data was sent.)</em></div>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">More Projects</span>
+          <h2 class="display-md">Also launching now</h2>
+        </div>
+      </div>
+      <div class="grid-3" id="j-more"></div>
+    </div>
+  </section>
+
+  <div id="footer-root"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const slug = new URLSearchParams(location.search).get("slug");
+      const p = getProject(slug) || PROJECTS[0];
+
+      document.title = `${p.name} by ${p.developer} | Vineyard Real Estate Dubai`;
+      document.getElementById("j-hero").src = "assets/img/" + p.image;
+      document.getElementById("j-hero").alt = p.name;
+      document.getElementById("j-dev").textContent = p.developer + " · " + p.location;
+      document.getElementById("j-name").textContent = p.name;
+      document.getElementById("j-meta").textContent = `${p.unitTypes} · From ${fmtAEDshort(p.priceFrom)} · Handover ${p.handover}`;
+      document.getElementById("j-welcome").textContent = p.welcome;
+      document.getElementById("j-copy").textContent = p.copy;
+      document.getElementById("j-copy2").textContent = p.copy2;
+
+      document.getElementById("j-plan").innerHTML = p.plan.map((pct, i) =>
+        `<div><div class="pct">${pct}%</div><div class="lbl">${p.planLabels[i]}</div></div>`).join("");
+
+      document.getElementById("j-more").innerHTML =
+        PROJECTS.filter(x => x.slug !== p.slug).slice(0, 3).map(jcardHTML).join("");
+
+      document.getElementById("j-form").addEventListener("submit", e => {
+        e.preventDefault();
+        document.getElementById("jf-ok").classList.add("show");
+      });
+    });
+  </script>
+</body>
+</html>

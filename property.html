@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property | Vineyard Real Estate Dubai</title>
+  <meta name="description" content="Property details — Vineyard Real Estate Dubai.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%236d1f2c%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia,serif%27 font-size=%2738%27 fill=%27%23f6f1e8%27 text-anchor=%27middle%27%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <div id="nav-root" data-nav="solid" data-active="properties.html"></div>
+
+  <section class="section--tight" style="padding-top:calc(var(--nav-h) + 34px)">
+    <div class="wrap">
+      <div class="crumb" style="margin-bottom:24px">
+        <a href="index.html">Home</a> <span>/</span> <a href="properties.html">Properties</a> <span>/</span> <span id="crumb-name">—</span>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="section--tight section" style="padding-top:20px">
+    <div class="wrap detail-layout">
+      <div>
+        <span class="eyebrow" id="p-tagline">Dubai</span>
+        <h1 class="display-md" id="p-title" style="margin-top:14px">—</h1>
+        <div class="pcard__price" id="p-price" style="font-size:2rem;margin-top:12px">—</div>
+
+        <div class="factbar" id="p-facts"></div>
+
+        <h3 class="display-sm" style="margin-bottom:14px">The residence</h3>
+        <p class="lede" id="p-blurb"></p>
+
+        <h3 class="display-sm" style="margin:38px 0 4px">Highlights</h3>
+        <div class="amenities" id="p-features"></div>
+
+        <hr class="hr-soft">
+        <h3 class="display-sm" style="margin-bottom:14px">Location</h3>
+        <p class="muted" id="p-map-line" style="font-size:.9rem"></p>
+        <div style="margin-top:16px;aspect-ratio:16/6;background:var(--paper-2);display:grid;place-items:center;border:1px solid var(--line)">
+          <span class="eyebrow eyebrow--bare">Interactive map — production build</span>
+        </div>
+      </div>
+
+      <aside>
+        <div class="sidecard">
+          <div class="agent-ava" id="a-ini">V</div>
+          <h3 id="a-name">Vineyard Advisory</h3>
+          <div class="role" id="a-role">Senior Property Consultant</div>
+          <a class="btn btn--solid btn--wide" id="a-wa" href="#" target="_blank" rel="noopener">WhatsApp the advisor</a>
+          <a class="btn btn--outline btn--wide" href="contact.html">Book a viewing</a>
+          <a class="btn btn--outline btn--wide" href="mailto:realestate@vineyardholding.com" id="a-mail">Email enquiry</a>
+          <p class="form-note" style="margin-top:16px">Replies within 1 business hour, 7 days a week.</p>
+        </div>
+
+        <div class="sidecard calc" id="calc">
+          <h3>Mortgage estimate</h3>
+          <div class="role">Indicative only</div>
+          <label>Down payment — <span class="val" id="c-dp-v">20%</span></label>
+          <input type="range" id="c-dp" min="20" max="80" step="5" value="20">
+          <label>Interest rate — <span class="val" id="c-rate-v">3.99%</span></label>
+          <input type="range" id="c-rate" min="2.5" max="7" step="0.01" value="3.99">
+          <label>Term — <span class="val" id="c-yrs-v">25 yrs</span></label>
+          <input type="range" id="c-yrs" min="5" max="25" step="1" value="25">
+          <div class="out">
+            <div class="num" id="c-out">—</div>
+            <div class="lbl">Estimated monthly payment</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Keep Looking</span>
+          <h2 class="display-md">Similar residences</h2>
+        </div>
+      </div>
+      <div class="grid-3" id="similar"></div>
+    </div>
+  </section>
+
+  <div id="footer-root"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const id = new URLSearchParams(location.search).get("id");
+      const l = getListing(id) || LISTINGS[0];
+
+      document.title = `${l.title} | Vineyard Real Estate Dubai`;
+      document.getElementById("crumb-name").textContent = l.community;
+      document.getElementById("p-tagline").textContent = `${l.community} · ${l.type} · For ${l.intent === "rent" ? "Rent" : "Sale"}`;
+      document.getElementById("p-title").textContent = l.title;
+      document.getElementById("p-price").textContent = fmtAED(l.price, l.intent);
+      document.getElementById("p-blurb").textContent = l.blurb;
+      document.getElementById("p-map-line").textContent =
+        `${l.community}, Dubai, United Arab Emirates — exact location shared on qualified enquiry.`;
+
+      document.getElementById("gallery").innerHTML = l.images.slice(0, 5).map((img, i) => `
+        <a href="assets/img/${img}" target="_blank" rel="noopener">
+          <img src="assets/img/${img}" alt="${l.title} — photo ${i + 1}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+          ${i === 4 && l.images.length > 5 ? `<span class="gallery__more">+${l.images.length - 5} photos</span>` : ""}
+        </a>`).join("");
+
+      document.getElementById("p-facts").innerHTML = [
+        [l.beds, "Bedrooms"], [l.baths, "Bathrooms"],
+        [l.sqft.toLocaleString(), "Sq. Ft."],
+        [l.type, "Type"], [l.tag, "Status"]
+      ].map(([n, t]) => `<div><div class="num">${n}</div><div class="lbl">${t}</div></div>`).join("");
+
+      document.getElementById("p-features").innerHTML =
+        l.features.map(f => `<span>${f}</span>`).join("");
+
+      /* advisor card */
+      const advisors = { Villa: ["Layla Haddad", "Director, Private Clients"], Penthouse: ["Elena Petrova", "Head of Prime Residential"], Apartment: ["Omar Farouk", "Senior Consultant, Residential"] };
+      const [an, ar] = advisors[l.type] || ["Vineyard Advisory", "Senior Property Consultant"];
+      document.getElementById("a-name").textContent = an;
+      document.getElementById("a-role").textContent = ar;
+      document.getElementById("a-ini").textContent = an.split(" ").map(w => w[0]).join("");
+      document.getElementById("a-wa").href =
+        `https://wa.me/971500000000?text=${encodeURIComponent("Hello Vineyard — I'm interested in: " + l.title + " (" + l.community + ")")}`;
+      document.getElementById("a-mail").href =
+        `mailto:realestate@vineyardholding.com?subject=${encodeURIComponent("Enquiry: " + l.title)}`;
+
+      /* mortgage calc (sale only) */
+      const calc = document.getElementById("calc");
+      if (l.intent === "rent") { calc.style.display = "none"; }
+      else {
+        const dp = document.getElementById("c-dp"), rate = document.getElementById("c-rate"), yrs = document.getElementById("c-yrs");
+        const upd = () => {
+          document.getElementById("c-dp-v").textContent = dp.value + "%";
+          document.getElementById("c-rate-v").textContent = (+rate.value).toFixed(2) + "%";
+          document.getElementById("c-yrs-v").textContent = yrs.value + " yrs";
+          const principal = l.price * (1 - dp.value / 100);
+          const r = rate.value / 100 / 12, n = yrs.value * 12;
+          const m = principal * r / (1 - Math.pow(1 + r, -n));
+          document.getElementById("c-out").textContent = "AED " + Math.round(m).toLocaleString();
+        };
+        [dp, rate, yrs].forEach(el => el.addEventListener("input", upd));
+        upd();
+      }
+
+      /* similar: same type or community, excluding self */
+      const sim = LISTINGS.filter(x => x.id !== l.id && (x.type === l.type || x.community === l.community)).slice(0, 3);
+      document.getElementById("similar").innerHTML = sim.map(pcardHTML).join("");
+    });
+  </script>
+</body>
+</html>

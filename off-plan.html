@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Off-Plan Projects in Dubai | Vineyard Real Estate</title>
+  <meta name="description" content="Dubai's most compelling off-plan launches — Palm Jebel Ali, Ghaf Woods, Haven by Aldar, DAMAC Lagoons and more, with payment plans and handover dates.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%236d1f2c%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia,serif%27 font-size=%2738%27 fill=%27%23f6f1e8%27 text-anchor=%27middle%27%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <div id="nav-root" data-nav="hero" data-active="off-plan.html"></div>
+
+  <section class="page-hero page-hero--image">
+    <div class="media"><img src="assets/img/palm-aerial.jpg" alt="Palm island aerial, Dubai" fetchpriority="high"></div>
+    <div class="wrap">
+      <span class="eyebrow eyebrow--light">Off-Plan · Direct from Developers</span>
+      <h1 class="display-lg">Buy the skyline <em>before it exists.</em></h1>
+      <p class="lede" style="color:rgba(251,248,242,.85)">Launch-price allocations from Nakheel, Emaar, Aldar, Meraas, Majid Al Futtaim and DAMAC — with payment plans that let capital work in stages.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Current Allocations</span>
+          <h2 class="display-lg">Eight projects we'd put <em>our own money</em> into.</h2>
+        </div>
+        <div class="side"><a class="link-arrow" href="contact.html">Request launch access <span class="arr">→</span></a></div>
+      </div>
+      <div class="grid-3" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <section class="section section--ink section--tight">
+    <div class="wrap">
+      <div class="stats-band">
+        <div><div class="num">10%</div><div class="lbl">Typical booking deposit</div></div>
+        <div><div class="num">0%</div><div class="lbl">Interest on developer plans</div></div>
+        <div><div class="num">4%</div><div class="lbl">DLD fee — often waived at launch</div></div>
+        <div><div class="num">2026–29</div><div class="lbl">Handover window</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-root"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("projects-grid").innerHTML = PROJECTS.map(jcardHTML).join("");
+    });
+  </script>
+</body>
+</html>

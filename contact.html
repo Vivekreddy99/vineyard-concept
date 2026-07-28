@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Vineyard Real Estate Dubai | 7 Days a Week</title>
+  <meta name="description" content="Have questions? Contact our Dubai-based real estate experts — enquiries, valuations, viewings and collaborations. We're ready to help 7 days a week.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%236d1f2c%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia,serif%27 font-size=%2738%27 fill=%27%23f6f1e8%27 text-anchor=%27middle%27%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <div id="nav-root" data-nav="solid" data-active="contact.html"></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1 class="display-lg">Seven days a week, <em>one conversation</em> at a time.</h1>
+      <p class="lede">Tell us what you're trying to do — buy, sell, rent out, or just understand the market — and the right consultant replies within one business hour.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap detail-layout">
+      <div>
+        <form class="form" id="c-form">
+          <div class="row">
+            <div class="field"><label for="cf-name">Full name</label><input id="cf-name" required autocomplete="name"></div>
+            <div class="field"><label for="cf-phone">Phone / WhatsApp</label><input id="cf-phone" type="tel" required autocomplete="tel" placeholder="+971"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" required autocomplete="email"></div>
+            <div class="field">
+              <label for="cf-topic">I want to</label>
+              <select id="cf-topic">
+                <option>Buy a property</option>
+                <option>Sell a property</option>
+                <option>Rent / lease</option>
+                <option>Off-plan investment</option>
+                <option>Property management</option>
+                <option>Golden Visa guidance</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" placeholder="Budget, communities, timeline — anything that helps us come prepared."></textarea></div>
+          <div>
+            <button class="btn btn--solid" type="submit">Send enquiry</button>
+            <span class="form-note" style="margin-left:16px">Or skip the form — WhatsApp us directly.</span>
+          </div>
+          <div class="form-success" id="cf-ok">Thank you — your enquiry is with the right consultant. Expect a reply within one business hour. <em>(Demo: no data was sent.)</em></div>
+        </form>
+      </div>
+
+      <aside>
+        <div class="sidecard">
+          <h3>Head office</h3>
+          <div class="role">Dubai · United Arab Emirates</div>
+          <p style="font-size:.92rem;line-height:1.8">
+            Vineyard Real Estate<br>
+            Part of Vineyard Holding<br>
+            <a href="mailto:realestate@vineyardholding.com" style="text-decoration:underline">realestate@vineyardholding.com</a><br>
+            +971 50 000 0000 <span class="muted">(placeholder)</span>
+          </p>
+          <a class="btn btn--solid btn--wide" href="https://wa.me/971500000000?text=Hello%20Vineyard" target="_blank" rel="noopener" style="margin-top:14px">WhatsApp Business</a>
+          <p class="form-note" style="margin-top:16px">Open 7 days · 9:00–21:00 GST</p>
+        </div>
+        <div class="sidecard">
+          <h3>Prefer to browse first?</h3>
+          <div class="role">Start with the collection</div>
+          <a class="btn btn--outline btn--wide" href="properties.html">View properties</a>
+          <a class="btn btn--outline btn--wide" href="off-plan.html">Off-plan projects</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2 class="display-lg">Asked often. <em>Answered clearly.</em></h2>
+        </div>
+      </div>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <div id="footer-root"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("faq-list").innerHTML = FAQS.map(f => `
+        <details>
+          <summary>${f.q}<span class="ico">+</span></summary>
+          <div class="a">${f.a}</div>
+        </details>`).join("");
+
+      document.getElementById("c-form").addEventListener("submit", e => {
+        e.preventDefault();
+        document.getElementById("cf-ok").classList.add("show");
+      });
+    });
+  </script>
+</body>
+</html>

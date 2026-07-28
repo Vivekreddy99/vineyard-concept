@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties for Sale &amp; Rent in Dubai | Vineyard Real Estate</title>
+  <meta name="description" content="Browse curated villas, penthouses and apartments for sale and rent across Dubai — Palm Jumeirah, Downtown, Marina, Emirates Hills and more.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%236d1f2c%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia,serif%27 font-size=%2738%27 fill=%27%23f6f1e8%27 text-anchor=%27middle%27%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <div id="nav-root" data-nav="solid" data-active="properties.html"></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">The Collection</span>
+      <h1 class="display-lg">Every listing here earned <em>its place.</em></h1>
+      <p class="lede">A curated portfolio across Dubai's prime communities — underwritten against real transaction data before it reaches you.</p>
+    </div>
+  </section>
+
+  <div class="filters">
+    <div class="wrap">
+      <div class="seg" id="f-intent">
+        <button data-v="" class="on">All</button>
+        <button data-v="sale">Buy</button>
+        <button data-v="rent">Rent</button>
+      </div>
+      <select id="f-community" aria-label="Community">
+        <option value="">All communities</option>
+      </select>
+      <select id="f-type" aria-label="Property type">
+        <option value="">All types</option>
+        <option>Villa</option>
+        <option>Penthouse</option>
+        <option>Apartment</option>
+      </select>
+      <select id="f-beds" aria-label="Bedrooms">
+        <option value="">Any beds</option>
+        <option value="1">1+</option>
+        <option value="2">2+</option>
+        <option value="3">3+</option>
+        <option value="4">4+</option>
+        <option value="6">6+</option>
+      </select>
+      <select id="f-sort" aria-label="Sort">
+        <option value="rec">Recommended</option>
+        <option value="hi">Price: high → low</option>
+        <option value="lo">Price: low → high</option>
+        <option value="size">Size: largest</option>
+      </select>
+      <span class="count" id="f-count"></span>
+    </div>
+  </div>
+
+  <section class="section--tight section">
+    <div class="wrap">
+      <div class="grid-3" id="results"></div>
+      <div class="results-empty" id="empty" hidden>
+        <div class="serif">Nothing matches that combination — yet.</div>
+        <p>Tell us what you're looking for and we'll source it off-market.</p>
+        <p style="margin-top:22px"><a class="btn btn--outline" href="contact.html">Brief a consultant</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-root"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(location.search);
+      const state = {
+        intent: ["sale", "rent"].includes(params.get("intent")) ? params.get("intent") : "",
+        community: "", type: "", beds: params.get("beds") || "", sort: "rec"
+      };
+
+      /* populate community select from data, then apply URL params via matching only */
+      const comms = [...new Set(LISTINGS.map(l => l.community))].sort();
+      const commSel = document.getElementById("f-community");
+      comms.forEach(c => { const o = document.createElement("option"); o.textContent = c; o.value = c; commSel.appendChild(o); });
+      if (comms.includes(params.get("community"))) state.community = params.get("community");
+      if (["Villa","Penthouse","Apartment"].includes(params.get("type"))) state.type = params.get("type");
+
+      commSel.value = state.community;
+      document.getElementById("f-type").value = state.type;
+      document.getElementById("f-beds").value = state.beds;
+      document.querySelectorAll("#f-intent button").forEach(b => b.classList.toggle("on", b.dataset.v === state.intent));
+
+      function render() {
+        let out = LISTINGS.filter(l =>
+          (!state.intent || l.intent === state.intent) &&
+          (!state.community || l.community === state.community) &&
+          (!state.type || l.type === state.type) &&
+          (!state.beds || l.beds >= +state.beds)
+        );
+        if (state.sort === "hi") out.sort((a, b) => b.price - a.price);
+        if (state.sort === "lo") out.sort((a, b) => a.price - b.price);
+        if (state.sort === "size") out.sort((a, b) => b.sqft - a.sqft);
+
+        document.getElementById("results").innerHTML = out.map(pcardHTML).join("");
+        document.getElementById("f-count").textContent = out.length + (out.length === 1 ? " property" : " properties");
+        document.getElementById("empty").hidden = out.length > 0;
+        document.querySelectorAll("#results .rv").forEach(el => el.classList.add("in"));
+      }
+
+      document.querySelectorAll("#f-intent button").forEach(b => b.addEventListener("click", () => {
+        state.intent = b.dataset.v;
+        document.querySelectorAll("#f-intent button").forEach(x => x.classList.toggle("on", x === b));
+        render();
+      }));
+      commSel.addEventListener("change", e => { state.community = e.target.value; render(); });
+      document.getElementById("f-type").addEventListener("change", e => { state.type = e.target.value; render(); });
+      document.getElementById("f-beds").addEventListener("change", e => { state.beds = e.target.value; render(); });
+      document.getElementById("f-sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+
+      render();
+    });
+  </script>
+</body>
+</html>
